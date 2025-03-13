@@ -1,6 +1,6 @@
 from ExchangeSocket import ExchangeSocket
 from Crypto import Crypto
-from src.Wallet import Wallet
+from Wallet import Wallet
 
 
 class CryptoWatch:
@@ -13,12 +13,12 @@ class CryptoWatch:
     def add_wallet(self, wallet: Wallet):
         if wallet not in self.wallets:
             self.wallets.append(wallet)
-            wallet.cryptowatch = self
+            wallet.watch = self
 
     def remove_wallet(self, wallet: Wallet):
         if wallet in self.wallets:
             self.wallets.remove(wallet)
-            wallet.cryptowatch = None
+            wallet.watch = None
 
     def add_crypto(self, crypto_name: str):
         if not any(c.name == crypto_name for c in self.watchedCryptos):
